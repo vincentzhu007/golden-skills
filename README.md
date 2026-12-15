@@ -60,6 +60,7 @@ Skill 是自然语言指导，不是确定执行的程序。需要用真实任�
 - [`code-taste`](skills/code-taste/SKILL.md)：写作期的代码品味，先定数据与所有权、错误模型、接口和性能假设，再动手；与 `code-review` 共用[设计品味目录](skills/code-taste/references/design-taste.md)，不复制第二份规则。
 - [`tech-writing`](skills/tech-writing/SKILL.md)：把笔记、代码、数据和论文整理成可发布的技术文章，按原理长文、复盘、性能记录、科普、设计文档、论文粗读/精读[选结构](skills/tech-writing/references/article-shapes.md)，证据分层、去 AI 味。
 - [`device-inference-accel`](skills/device-inference-accel/SKILL.md)：端侧 LLM/AIGC 推理加速工作流，界定指标、建可复现基线、剖析瓶颈、按代价排序并双验证；技术卡见[技术卡](skills/device-inference-accel/references/techniques.md)，基线分布与 roofline 下界用 `bench.py`、`roofline.py` 复跑。
+- [`llm-model-adapt`](skills/llm-model-adapt/SKILL.md)：把新的 LLM、TTS 或多模态生成模型迁到端侧栈。先核对模型身份和官方参照，选定整套量化并在主机跑通，再在目标 NPU 上分开交付可落性、链路跑通和精度对齐。已支持模型的加速交给 [`device-inference-accel`](skills/device-inference-accel/SKILL.md)。
 
 使用示例：“用 `skills/code-review/SKILL.md` 检视 MindSpore Lite LLM 的这次分支变更，以指定目标分支为基准，同时关注受影响的存量模块。已有验证材料随请求提供；缺少时请指出具体需要补充的用例与结果。”
 
@@ -74,6 +75,8 @@ Skill 是自然语言指导，不是确定执行的程序。需要用真实任�
 `tech-writing` 使用示例：“用 `skills/tech-writing/SKILL.md` 把这次量化实验整理成一篇性能记录，先定主张和读者，再按骨架组织。” 技能要求区分事实、估算与观点，没有证据的结论标为待补。
 
 `device-inference-accel` 使用示例：“按 `skills/device-inference-accel/SKILL.md` 在 Kirin 上给这个模型建可复现基线，定位 bound 后再决定量化还是融合。” 构建与导出在容器内运行；拿不到真机时只交付有边界的估算与复现计划。`code-taste`、`tech-writing`、`device-inference-accel` 均尚未经真实任务校准。
+
+`llm-model-adapt` 使用示例：“按 `skills/llm-model-adapt/SKILL.md` 评估这个新模型能否迁到目标 NPU：先确认它不是同系列里已经在适配的另一条，再选定与官方打包一致的整套量化参照，主机跑通后才上验收芯片，并把跑通和精度对齐分开写。” 参照选择、主机先跑通、以及跑通与精度分开汇报来自已有迁移实践；写成技能后尚未用一次新的迁移任务校准。Qwen4-35B-A3B 与 Qwen3-TTS-12Hz-0.6B-Base 只作为身份核对和多模态整套参照的例子。
 
 ## 仓库结构
 
@@ -98,6 +101,8 @@ skills/
     scripts/
       bench.py
       roofline.py
+  llm-model-adapt/
+    SKILL.md
 scripts/
   validate_skills.py
 AGENTS.md
